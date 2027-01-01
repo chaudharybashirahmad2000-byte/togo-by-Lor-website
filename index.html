@@ -288,25 +288,25 @@
 (function(){
   const CASHIER_WHATSAPP = "23272993454";
   const ORDERS_KEY = "togo_lor_cashier_orders_v1";
-  const CATALOG_KEY = "togo_lor_menu_catalog_v2";
-  const FALLBACK_MENU = [
+  const CATALOG_KEY = "togo_lor_menu_catalog_v3";
+  const MASTER_MENU = [
     {name:"Turkey And Cheese Sandwich",price:275},{name:"Labneh Baguette Sandwich",price:120},
-    {name:"Onion & Tomato Pie",price:60},{name:"Avocado Chicken Sandwich",price:180},
-    {name:"Avocado Steak Sandwich",price:275},{name:"Grilled Chicken Breast Plate",price:250}
+    {name:"Onion & Tomato Pie",price:60},{name:"Meat Pie",price:70},{name:"Chicken Pie",price:70},
+    {name:"Cheese Pie",price:65},{name:"Spinach Pie",price:65},{name:"Avocado Chicken Sandwich",price:180},
+    {name:"Avocado Steak Sandwich",price:275},{name:"Grilled Chicken Breast Plate",price:250},
+    {name:"Butter Croissant",price:65},{name:"Cheese Croissant",price:80},{name:"Zaatar Croissant",price:75},
+    {name:"Beef Shawarma Wrap",price:150},{name:"Chicken Shawarma Wrap",price:140},
+    {name:"Double Smash Burger",price:230},{name:"Classic Cheeseburger",price:190},
+    {name:"Crispy Chicken Burger",price:185},{name:"Margherita Pizza",price:260},
+    {name:"Pepperoni Pizza",price:310},{name:"Chicken BBQ Pizza",price:320},
+    {name:"Creamy Alfredo Pasta",price:240},{name:"Spicy Arrabbiata Pasta",price:220},
+    {name:"Chicken Noodles Stir-Fry",price:210},{name:"Broasted Chicken (4 pcs)",price:260},
+    {name:"Broasted Chicken Bucket (8 pcs)",price:490},{name:"Classic Cheese Kunafa",price:160},
+    {name:"Cream Kunafa Tray",price:290}
   ];
   const cart = new Map();
   let catalog = new Map();
 
-  function loadCatalog(){
-    try{
-      const saved = JSON.parse(localStorage.getItem(CATALOG_KEY) || "[]");
-      saved.forEach(it=>{ if(it && it.name && !isJunkName(it.name)) catalog.set(it.name.toLowerCase(), {name:it.name, price:Number(it.price)||0}); });
-    }catch{}
-    if(!catalog.size) FALLBACK_MENU.forEach(it=> catalog.set(it.name.toLowerCase(), {...it}));
-  }
-  function saveCatalog(){
-    try{ localStorage.setItem(CATALOG_KEY, JSON.stringify(Array.from(catalog.values()))); }catch{}
-  }
   function parsePrice(text){
     const m = (text||"").match(/(\d[\d,]*)\s*(?:SLL|Le|SLE)/i);
     return m ? parseInt(m[1].replace(/,/g,""),10) : 0;
@@ -318,9 +318,26 @@
     if(/^(chocolate|almond|vanilla|menu|place your order|ask ai|queue|send to cashier|rescan|\+ add checked)$/i.test(t)) return true;
     return false;
   }
+  function loadCatalog(){
+    catalog.clear();
+    MASTER_MENU.forEach(it=> catalog.set(it.name.toLowerCase(), {...it}));
+    try{
+      const saved = JSON.parse(localStorage.getItem(CATALOG_KEY) || "[]");
+      saved.forEach(it=>{
+        if(it && it.name && !isJunkName(it.name)){
+          const k = it.name.toLowerCase();
+          const prev = catalog.get(k);
+          catalog.set(k, {name:it.name, price: Number(it.price) || (prev ? prev.price : 0)});
+        }
+      });
+    }catch{}
+  }
+  function saveCatalog(){
+    try{ localStorage.setItem(CATALOG_KEY, JSON.stringify(Array.from(catalog.values()))); }catch{}
+  }
   function scrapeMenu(){
     loadCatalog();
-    document.querySelectorAll("article, .card, .menu-card, .item, [data-item]").forEach(card=>{
+    document.querySelectorAll("article, .card, .menu-card, .item, [data-item], li").forEach(card=>{
       if(card.closest("#togoOrderDrawer")) return;
       const titleEl = card.querySelector("h1,h2,h3,h4,h5,.title,.name");
       const name = (titleEl?.textContent || card.dataset.item || "").trim();
@@ -329,6 +346,18 @@
       const key = name.toLowerCase();
       const prev = catalog.get(key);
       catalog.set(key, {name, price: price || (prev ? prev.price : 0)});
+    });
+    document.querySelectorAll("select option").forEach(opt=>{
+      if(opt.closest("#togoOrderDrawer")) return;
+      const raw = (opt.textContent||"").trim();
+      if(/\d+\s*(SLL|Le|SLE)/i.test(raw)){
+        const price = parsePrice(raw);
+        const name = raw.replace(/\s*[-–—]\s*\d[\d,]*\s*(SLL|Le|SLE).*/i,"").trim();
+        if(!isJunkName(name)){
+          const k = name.toLowerCase();
+          catalog.set(k, {name, price: price || (catalog.get(k)?.price || 0)});
+        }
+      }
     });
     saveCatalog();
     return Array.from(catalog.values()).sort((a,b)=> a.name.localeCompare(b.name));
@@ -417,8 +446,8 @@
     document.getElementById("togoCloseDrawer").onclick = ()=> drawer.classList.remove("open");
     document.getElementById("togoDishSearch").oninput = populateChecklist;
     document.getElementById("togoRefreshMenuBtn").onclick = ()=>{
-      catalog.clear();
       localStorage.removeItem(CATALOG_KEY);
+      localStorage.removeItem("togo_lor_menu_catalog_v2");
       localStorage.removeItem("togo_lor_menu_catalog_v1");
       populateChecklist();
     };
