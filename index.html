@@ -333,4 +333,114 @@
   });
 })();
 </script>
-<!-- TOGO_UX_FIX_END --></body></html>
+<!-- TOGO_UX_FIX_END --><!-- TOGO_RESPONSIVE_FIX_START -->
+<style id="togoResponsiveStyle">
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  img, video, canvas, svg, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+  /* Header & top controls wrap neatly on mini phones */
+  header, nav, [class*="header"], [class*="nav"] {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #togoPlaceOrderBtn {
+    max-width: 100%;
+    white-space: nowrap;
+    font-size: clamp(12px, 3.2vw, 14px);
+    padding: clamp(6px, 1.8vw, 8px) clamp(10px, 3vw, 14px);
+  }
+  /* Drawer adapts to mini phones, tablets, and desktops */
+  #togoOrderDrawer {
+    top: clamp(52px, 8vh, 68px);
+    right: clamp(6px, 2vw, 16px);
+    left: auto;
+    bottom: clamp(6px, 2vh, 16px);
+    width: min(540px, calc(100vw - 12px));
+    max-height: calc(100dvh - 64px);
+    border-radius: clamp(8px, 2.5vw, 14px);
+  }
+  #togoOrderDrawer .bd {
+    padding: clamp(8px, 2.5vw, 14px) clamp(10px, 3vw, 16px);
+    gap: clamp(6px, 2vw, 10px);
+  }
+  #togoOrderDrawer .row2 {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+  }
+  #togoDishChecklist {
+    max-height: clamp(110px, 24dvh, 190px);
+  }
+  .togo-dish-row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .togo-dish-name {
+    white-space: normal;
+    word-break: break-word;
+  }
+  #togoOrderDrawer .acts {
+    flex-wrap: wrap;
+  }
+  /* Mini-phone layout (<= 420px, e.g. iPhone 13 mini / compact Androids) */
+  @media (max-width: 420px) {
+    #togoOrderDrawer {
+      top: auto;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      max-height: 88dvh;
+      border-radius: 14px 14px 0 0;
+    }
+    #togoOrderDrawer input,
+    #togoOrderDrawer textarea,
+    #togoOrderDrawer button {
+      font-size: 16px; /* prevents iOS/mobile auto-zoom on focus */
+    }
+    #togoOrderDrawer .acts button {
+      flex: 1 1 100%;
+    }
+  }
+  /* Tablet / small laptop */
+  @media (min-width: 421px) and (max-width: 900px) {
+    #togoOrderDrawer {
+      width: min(460px, calc(100vw - 24px));
+    }
+  }
+</style>
+<script>
+(function(){
+  function ensureViewport(){
+    let meta = document.querySelector('meta[name="viewport"]');
+    if(!meta){
+      meta = document.createElement('meta');
+      meta.name = 'viewport';
+      document.head.prepend(meta);
+    }
+    meta.content = 'width=device-width, initial-scale=1, viewport-fit=cover';
+  }
+  function fitDrawerToViewport(){
+    const drawer = document.getElementById('togoOrderDrawer');
+    if(!drawer) return;
+    const header = document.querySelector('header');
+    const h = header ? Math.ceil(header.getBoundingClientRect().height) : 56;
+    if(window.innerWidth > 420){
+      drawer.style.top = (h + 8) + 'px';
+      drawer.style.maxHeight = 'calc(100dvh - ' + (h + 18) + 'px)';
+    } else {
+      drawer.style.top = 'auto';
+      drawer.style.maxHeight = '88dvh';
+    }
+  }
+  ensureViewport();
+  window.addEventListener('load', fitDrawerToViewport);
+  window.addEventListener('resize', fitDrawerToViewport);
+})();
+</script>
+<!-- TOGO_RESPONSIVE_FIX_END --></body></html>
