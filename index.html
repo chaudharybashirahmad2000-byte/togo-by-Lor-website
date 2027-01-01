@@ -100,240 +100,7 @@
     if(inp) ensureOrderUI(inp);
   });
 })();
-</script><!-- TOGO_UX_FIX_START -->
-<style>
-  #togoPlaceOrderBtn{padding:8px 14px;border:0;border-radius:8px;background:#b91c1c;color:#fff;font-weight:700;cursor:pointer;}
-  #togoOrderDrawer{position:fixed;top:64px;right:16px;bottom:16px;width:min(540px,calc(100vw - 32px));background:#fff;border:1px solid #d1d5db;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.22);z-index:9999;display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif;}
-  #togoOrderDrawer.open{display:flex;}
-  #togoOrderDrawer .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111827;color:#fff;font-weight:700;font-size:15px;flex:0 0 auto;}
-  #togoOrderDrawer .bd{padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;flex:1 1 auto;}
-  #togoOrderDrawer label.lbl{font-size:12px;font-weight:700;color:#374151;display:block;margin-bottom:4px;}
-  #togoOrderDrawer input,#togoOrderDrawer textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;color:#111827;}
-  #togoOrderDrawer .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  #togoDishPickerWrap{border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;padding:8px;display:grid;gap:8px;}
-  #togoDishChecklist{max-height:190px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:4px;}
-  .togo-dish-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px;}
-  .togo-dish-row:last-child{border-bottom:0;}
-  .togo-dish-row:hover{background:#fef2f2;}
-  .togo-dish-left{display:flex;align-items:center;gap:8px;min-width:0;}
-  .togo-dish-left input{width:auto;margin:0;cursor:pointer;}
-  .togo-dish-name{font-weight:600;color:#111827;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .togo-dish-price{font-weight:700;color:#991b1b;white-space:nowrap;font-size:12px;}
-  #togoDishChips{display:flex;flex-wrap:wrap;gap:6px;}
-  .togo-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:#fee2e2;color:#991b1b;font-size:12px;font-weight:600;}
-  .togo-chip button{border:0;background:none;color:#991b1b;font-weight:800;cursor:pointer;padding:0;line-height:1;}
-  #togoOrderTotal{font-size:13px;font-weight:800;color:#111827;display:flex;justify-content:space-between;padding:4px 2px;}
-  #togoOrderDrawer .acts{display:flex;gap:8px;margin-top:auto;padding-top:4px;}
-  #togoOrderDrawer button.primary{flex:1;padding:11px;border:0;border-radius:8px;background:#b91c1c;color:#fff;font-weight:700;cursor:pointer;}
-  #togoOrderDrawer button.sec{padding:11px 14px;border:0;border-radius:8px;background:#374151;color:#fff;font-weight:600;cursor:pointer;}
-</style>
-<div id="togoOrderDrawer" aria-live="polite">
-  <div class="hd">
-    <span>Place Your Order (Cashier)</span>
-    <button id="togoCloseDrawer" type="button" style="background:none;border:0;color:#fff;font-size:17px;cursor:pointer;">X</button>
-  </div>
-  <div class="bd">
-    <div class="row2">
-      <div>
-        <label class="lbl" for="togoCustName">Your name *</label>
-        <input id="togoCustName" placeholder="e.g. Aminata">
-      </div>
-      <div>
-        <label class="lbl" for="togoTableNo">Table number *</label>
-        <input id="togoTableNo" placeholder="e.g. Table 4">
-      </div>
-    </div>
-
-    <div id="togoDishPickerWrap">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span class="lbl" style="margin:0;">Pick multiple dishes &amp; prices (click checkboxes)</span>
-        <button id="togoAddSelectedBtn" type="button" style="padding:5px 10px;border:0;border-radius:6px;background:#111827;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">+ Add Checked</button>
-      </div>
-      <div id="togoDishChecklist"></div>
-      <div id="togoDishChips"></div>
-      <div id="togoOrderTotal"><span>Estimated Total</span><span id="togoTotalValue">0 SLL</span></div>
-    </div>
-
-    <div>
-      <label class="lbl" for="togoItems">Items &amp; QTY (click any menu card to add)</label>
-      <textarea id="togoItems" rows="3" placeholder="Click any menu card or check dishes above..."></textarea>
-    </div>
-
-    <div>
-      <label class="lbl" for="togoNotes">Extras, spice level, allergies, notes</label>
-      <input id="togoNotes" placeholder="e.g. Less spicy, extra garlic sauce">
-    </div>
-
-    <div class="acts">
-      <button id="togoSendCashier" class="primary" type="button">Send to Cashier</button>
-      <button id="togoViewQueue" class="sec" type="button">Queue</button>
-    </div>
-    <div id="togoOrderStatus" style="font-size:12px;color:#065f46;font-weight:600;"></div>
-  </div>
-</div>
-<script>
-(function(){
-  const CASHIER_WHATSAPP = "23230334433";
-  const ORDERS_KEY = "togo_lor_cashier_orders_v1";
-  const FALLBACK_MENU = [
-    {name:"Turkey And Cheese Sandwich",price:275},{name:"Labneh Baguette Sandwich",price:120},
-    {name:"Onion & Tomato Pie",price:60},{name:"Avocado Chicken Sandwich",price:180},
-    {name:"Avocado Steak Sandwich",price:275},{name:"Grilled Chicken Breast Plate",price:250}
-  ];
-  const cart = new Map();
-
-  function parsePrice(text){
-    const m = (text||"").match(/(\d[\d,]*)\s*(?:SLL|Le|SLE)/i);
-    return m ? parseInt(m[1].replace(/,/g,""),10) : 0;
-  }
-
-  function isJunkName(name){
-    const t = (name||"").trim();
-    if(!t || t.length > 75) return true;
-    if(/^\d[\d,\s]*(\s*(SLL|Le|SLE))?$/i.test(t)) return true;
-    if(/^(menu|place your order|ask ai|queue|send to cashier)$/i.test(t)) return true;
-    return false;
-  }
-
-  function scrapeMenu(){
-    const found = [];
-    const seen = new Set();
-    document.querySelectorAll("article, .card, .menu-card, [data-item]").forEach(card=>{
-      if(card.closest("#togoOrderDrawer")) return;
-      const titleEl = card.querySelector("h2,h3,h4,.title");
-      const name = (titleEl?.textContent || card.dataset.item || "").trim();
-      if(isJunkName(name)) return;
-      const price = parsePrice(card.textContent || "");
-      const key = name.toLowerCase();
-      if(!seen.has(key)){ seen.add(key); found.push({name,price}); }
-    });
-    return found.length ? found : FALLBACK_MENU;
-  }
-
-  function populateChecklist(){
-    const box = document.getElementById("togoDishChecklist");
-    if(!box) return;
-    const items = scrapeMenu();
-    box.innerHTML = "";
-    items.forEach((it, idx)=>{
-      const row = document.createElement("label");
-      row.className = "togo-dish-row";
-      row.innerHTML = `
-        <span class="togo-dish-left">
-          <input type="checkbox" data-idx="${idx}">
-          <span class="togo-dish-name">${it.name}</span>
-        </span>
-        <span class="togo-dish-price">${it.price ? it.price + " SLL" : "Menu"}</span>
-      `;
-      const cb = row.querySelector("input");
-      cb.dataset.name = it.name;
-      cb.dataset.price = String(it.price || 0);
-      box.appendChild(row);
-    });
-  }
-
-  function renderCart(){
-    const chips = document.getElementById("togoDishChips");
-    const area = document.getElementById("togoItems");
-    const totalEl = document.getElementById("togoTotalValue");
-    if(!chips || !area || !totalEl) return;
-    chips.innerHTML = "";
-    const lines = [];
-    let total = 0;
-    cart.forEach((entry, key)=>{
-      total += (entry.price || 0) * entry.qty;
-      lines.push(`${entry.qty}x ${entry.name}${entry.price ? ` (${entry.price * entry.qty} SLL)` : ""}`);
-      const chip = document.createElement("span");
-      chip.className = "togo-chip";
-      chip.innerHTML = `${entry.qty}x ${entry.name}${entry.price ? ` - ${entry.price*entry.qty} SLL` : ""} <button type="button" title="Remove">x</button>`;
-      chip.querySelector("button").onclick = ()=>{ cart.delete(key); renderCart(); };
-      chips.appendChild(chip);
-    });
-    area.value = lines.join(", ");
-    totalEl.textContent = `${total.toLocaleString()} SLL`;
-  }
-
-  function addDish(name, price){
-    if(isJunkName(name)) return;
-    const clean = name.trim();
-    const key = clean.toLowerCase();
-    const prev = cart.get(key);
-    cart.set(key, { name:clean, price: price || (prev ? prev.price : 0), qty: (prev ? prev.qty : 0) + 1 });
-    renderCart();
-  }
-
-  function ensureHeaderGroup(){
-    if(document.getElementById("togoPlaceOrderBtn")) return;
-    const aiBtn = Array.from(document.querySelectorAll("button,a")).find(el => /ask ai/i.test((el.textContent||"").trim()));
-    const btn = document.createElement("button");
-    btn.id = "togoPlaceOrderBtn";
-    btn.type = "button";
-    btn.textContent = "Place Your Order";
-    btn.onclick = ()=>{
-      populateChecklist();
-      document.getElementById("togoOrderDrawer").classList.add("open");
-    };
-    if(aiBtn && aiBtn.parentElement){
-      aiBtn.parentElement.insertBefore(btn, aiBtn);
-    } else {
-      document.body.prepend(btn);
-    }
-  }
-
-  function loadOrders(){ try{ return JSON.parse(localStorage.getItem(ORDERS_KEY)||"[]"); }catch{ return []; } }
-  function saveOrders(v){ localStorage.setItem(ORDERS_KEY, JSON.stringify(v)); }
-
-  function bindDrawer(){
-    const drawer = document.getElementById("togoOrderDrawer");
-    document.getElementById("togoCloseDrawer").onclick = ()=> drawer.classList.remove("open");
-    document.getElementById("togoAddSelectedBtn").onclick = ()=>{
-      const checked = document.querySelectorAll("#togoDishChecklist input[type='checkbox']:checked");
-      checked.forEach(cb=>{
-        addDish(cb.dataset.name, parseInt(cb.dataset.price || "0", 10));
-        cb.checked = false;
-      });
-    };
-    document.getElementById("togoSendCashier").onclick = ()=>{
-      const name = document.getElementById("togoCustName").value.trim();
-      const table = document.getElementById("togoTableNo").value.trim();
-      const items = document.getElementById("togoItems").value.trim();
-      const notes = document.getElementById("togoNotes").value.trim();
-      const total = document.getElementById("togoTotalValue").textContent;
-      const st = document.getElementById("togoOrderStatus");
-      if(!name || !table || !items){ st.style.color="#b91c1c"; st.textContent="Enter your name, table number, and at least one dish."; return; }
-      const ticket = { id:"ORD-"+Date.now().toString().slice(-5), time:new Date().toLocaleTimeString(), name, table, items, total, notes };
-      const q = loadOrders(); q.unshift(ticket); saveOrders(q);
-      st.style.color="#065f46"; st.textContent = `Queued ${ticket.id} (${table}, ${name}) - ${total}`;
-      const msg = encodeURIComponent(`TOGO BY LOR ORDER (${ticket.id})\nName: ${name}\nTable: ${table}\nItems: ${items}\nTotal: ${total}\nNotes: ${notes||"None"}`);
-      if(CASHIER_WHATSAPP) window.open(`https://wa.me/${CASHIER_WHATSAPP}?text=${msg}`, "_blank", "noopener");
-    };
-    document.getElementById("togoViewQueue").onclick = ()=>{
-      const q = loadOrders();
-      const st = document.getElementById("togoOrderStatus");
-      st.style.color="#111827";
-      st.textContent = q.length ? q.slice(0,3).map(o=>`${o.id} ${o.table} ${o.name}: ${o.items}`).join(" | ") : "Queue is empty.";
-    };
-  }
-
-  document.addEventListener("click", function(e){
-    const card = e.target.closest("article, .card, .menu-card, [data-item]");
-    if(card && !card.closest("#togoOrderDrawer")){
-      const titleEl = card.querySelector("h2,h3,h4,.title");
-      const title = (titleEl?.textContent || card.dataset.item || "").trim();
-      if(!isJunkName(title)) addDish(title, parsePrice(card.textContent || ""));
-    }
-  }, true);
-
-  window.addEventListener("load", ()=>{
-    const oldForm = document.getElementById("togoCashierForm");
-    if(oldForm) oldForm.remove();
-    ensureHeaderGroup();
-    populateChecklist();
-    bindDrawer();
-  });
-})();
-</script>
-<!-- TOGO_UX_FIX_END --><!-- TOGO_RESPONSIVE_FIX_START -->
+</script><!-- TOGO_RESPONSIVE_FIX_START -->
 <style id="togoResponsiveStyle">
   html, body {
     max-width: 100%;
@@ -443,4 +210,311 @@
   window.addEventListener('resize', fitDrawerToViewport);
 })();
 </script>
-<!-- TOGO_RESPONSIVE_FIX_END --></body></html>
+<!-- TOGO_RESPONSIVE_FIX_END --><!-- TOGO_UX_FIX_START -->
+<style>
+  #togoPlaceOrderBtn{padding:8px 14px;border:0;border-radius:8px;background:#b91c1c;color:#fff;font-weight:700;cursor:pointer;}
+  #togoOrderDrawer{position:fixed;top:64px;right:16px;bottom:16px;width:min(560px,calc(100vw - 24px));background:#fff;border:1px solid #d1d5db;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.22);z-index:9999;display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif;}
+  #togoOrderDrawer.open{display:flex;}
+  #togoOrderDrawer .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111827;color:#fff;font-weight:700;font-size:15px;flex:0 0 auto;}
+  #togoOrderDrawer .bd{padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;flex:1 1 auto;}
+  #togoOrderDrawer label.lbl{font-size:12px;font-weight:700;color:#374151;display:block;margin-bottom:4px;}
+  #togoOrderDrawer input,#togoOrderDrawer textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;color:#111827;}
+  #togoOrderDrawer .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+  #togoDishPickerWrap{border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;padding:8px;display:grid;gap:8px;}
+  #togoDishSearch{padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;}
+  #togoDishChecklist{max-height:240px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:4px;}
+  .togo-dish-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px;}
+  .togo-dish-row:last-child{border-bottom:0;}
+  .togo-dish-row:hover{background:#fef2f2;}
+  .togo-dish-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1;}
+  .togo-dish-left input[type="checkbox"]{flex:0 0 auto;width:16px;height:16px;margin:0;cursor:pointer;}
+  .togo-dish-name{font-weight:600;color:#111827;white-space:normal;line-height:1.25;}
+  .togo-dish-price{font-weight:700;color:#991b1b;white-space:nowrap;font-size:12px;flex:0 0 auto;}
+  #togoDishChips{display:flex;flex-wrap:wrap;gap:6px;}
+  .togo-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:#fee2e2;color:#991b1b;font-size:12px;font-weight:600;}
+  .togo-chip button{border:0;background:none;color:#991b1b;font-weight:800;cursor:pointer;padding:0;line-height:1;}
+  #togoOrderTotal{font-size:13px;font-weight:800;color:#111827;display:flex;justify-content:space-between;padding:4px 2px;}
+  #togoOrderDrawer .acts{display:flex;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap;}
+  #togoOrderDrawer button.primary{flex:1;padding:11px;border:0;border-radius:8px;background:#b91c1c;color:#fff;font-weight:700;cursor:pointer;}
+  #togoOrderDrawer button.sec{padding:11px 14px;border:0;border-radius:8px;background:#374151;color:#fff;font-weight:600;cursor:pointer;}
+</style>
+<div id="togoOrderDrawer" aria-live="polite">
+  <div class="hd">
+    <span>Place Your Order (Cashier)</span>
+    <button id="togoCloseDrawer" type="button" style="background:none;border:0;color:#fff;font-size:17px;cursor:pointer;">X</button>
+  </div>
+  <div class="bd">
+    <div class="row2">
+      <div>
+        <label class="lbl" for="togoCustName">Your name *</label>
+        <input id="togoCustName" placeholder="e.g. Aminata">
+      </div>
+      <div>
+        <label class="lbl" for="togoTableNo">Table number *</label>
+        <input id="togoTableNo" placeholder="e.g. Table 4">
+      </div>
+    </div>
+
+    <div id="togoDishPickerWrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="lbl" style="margin:0;">All menu dishes &amp; prices (<span id="togoDishCount">0</span>)</span>
+        <div style="display:flex;gap:6px;">
+          <button id="togoRefreshMenuBtn" type="button" style="padding:5px 9px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#111827;font-size:12px;font-weight:600;cursor:pointer;">Scan Page</button>
+          <button id="togoAddSelectedBtn" type="button" style="padding:5px 10px;border:0;border-radius:6px;background:#111827;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">+ Add Checked</button>
+        </div>
+      </div>
+      <input id="togoDishSearch" placeholder="Search dishes (e.g. shawarma, pizza, kunafa, pie)...">
+      <div id="togoDishChecklist"></div>
+      <div id="togoDishChips"></div>
+      <div id="togoOrderTotal"><span>Estimated Total</span><span id="togoTotalValue">0 SLL</span></div>
+    </div>
+
+    <div>
+      <label class="lbl" for="togoItems">Items &amp; QTY (click any menu card to add)</label>
+      <textarea id="togoItems" rows="3" placeholder="Click any menu card or check dishes above..."></textarea>
+    </div>
+
+    <div>
+      <label class="lbl" for="togoNotes">Extras, spice level, allergies, notes</label>
+      <input id="togoNotes" placeholder="e.g. Less spicy, extra garlic sauce">
+    </div>
+
+    <div class="acts">
+      <button id="togoSendCashier" class="primary" type="button">Send to Cashier</button>
+      <button id="togoViewQueue" class="sec" type="button">Queue</button>
+    </div>
+    <div id="togoOrderStatus" style="font-size:12px;color:#065f46;font-weight:600;"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const CASHIER_WHATSAPP = "23230334433";
+  const ORDERS_KEY = "togo_lor_cashier_orders_v1";
+  const CATALOG_KEY = "togo_lor_menu_catalog_v1";
+  const FALLBACK_MENU = [
+    {name:"Turkey And Cheese Sandwich",price:275},{name:"Labneh Baguette Sandwich",price:120},
+    {name:"Onion & Tomato Pie",price:60},{name:"Avocado Chicken Sandwich",price:180},
+    {name:"Avocado Steak Sandwich",price:275},{name:"Grilled Chicken Breast Plate",price:250}
+  ];
+  const cart = new Map();
+  let catalog = new Map();
+
+  function loadCatalog(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(CATALOG_KEY) || "[]");
+      saved.forEach(it=>{ if(it && it.name) catalog.set(it.name.toLowerCase(), {name:it.name, price:Number(it.price)||0}); });
+    }catch{}
+    if(!catalog.size){
+      FALLBACK_MENU.forEach(it=> catalog.set(it.name.toLowerCase(), {...it}));
+    }
+  }
+
+  function saveCatalog(){
+    try{ localStorage.setItem(CATALOG_KEY, JSON.stringify(Array.from(catalog.values()))); }catch{}
+  }
+
+  function parsePrice(text){
+    const m = (text||"").match(/(\d[\d,]*)\s*(?:SLL|Le|SLE)/i);
+    return m ? parseInt(m[1].replace(/,/g,""),10) : 0;
+  }
+
+  function isJunkName(name){
+    const t = (name||"").trim();
+    if(!t || t.length > 85) return true;
+    if(/^\d[\d,\s]*(\s*(SLL|Le|SLE))?$/i.test(t)) return true;
+    if(/^(menu|place your order|ask ai|queue|send to cashier|scan page|\+ add checked|breakfast|healthy options|burgers|pizza|pasta & noodles|broasted chicken|kunafa)$/i.test(t)) return true;
+    return false;
+  }
+
+  function scrapeMenu(){
+    loadCatalog();
+    // 1) Try inline JSON/script/data if present
+    document.querySelectorAll("script[type='application/json'], [data-menu]").forEach(el=>{
+      try{
+        const raw = el.dataset.menu || el.textContent || "";
+        const matches = raw.matchAll(/"(?:name|title)"\s*:\s*"([^"]{2,70})"[^}]*?"(?:price|cost)"\s*:\s*(\d+)/gi);
+        for(const m of matches){
+          const name = m[1].trim();
+          const price = parseInt(m[2],10) || 0;
+          if(!isJunkName(name)) catalog.set(name.toLowerCase(), {name, price});
+        }
+      }catch{}
+    });
+
+    // 2) Scan all visible/DOM cards, rows, sections, and price-bearing blocks
+    const candidates = document.querySelectorAll("article, .card, .menu-card, .item, [data-item], section > div > div, li");
+    candidates.forEach(card=>{
+      if(card.closest("#togoOrderDrawer")) return;
+      const text = (card.innerText || card.textContent || "").trim();
+      if(!text || text.length > 600) return;
+      const price = parsePrice(text);
+      const titleEl = card.querySelector("h1,h2,h3,h4,h5,.title,.name,strong,b");
+      let name = (titleEl?.textContent || card.dataset.item || "").trim();
+      if(!name && price){
+        const firstLine = text.split(/\n+/).map(s=>s.trim()).find(s=>s && !/SLL|Le|SLE/i.test(s) && s.length < 65);
+        name = firstLine || "";
+      }
+      if(!isJunkName(name)){
+        const key = name.toLowerCase();
+        const prev = catalog.get(key);
+        catalog.set(key, {name, price: price || (prev ? prev.price : 0)});
+      }
+    });
+
+    // 3) Scan dropdown options with prices (e.g. Pies variants)
+    document.querySelectorAll("select option").forEach(opt=>{
+      if(opt.closest("#togoOrderDrawer")) return;
+      const raw = (opt.textContent||"").trim();
+      if(/\d+\s*(SLL|Le|SLE)/i.test(raw)){
+        const price = parsePrice(raw);
+        const name = raw.replace(/\s*[-–—]\s*\d[\d,]*\s*(SLL|Le|SLE).*/i,"").trim();
+        if(!isJunkName(name)){
+          catalog.set(name.toLowerCase(), {name, price});
+        }
+      }
+    });
+
+    saveCatalog();
+    return Array.from(catalog.values()).sort((a,b)=> a.name.localeCompare(b.name));
+  }
+
+  function populateChecklist(){
+    const box = document.getElementById("togoDishChecklist");
+    const countEl = document.getElementById("togoDishCount");
+    const q = (document.getElementById("togoDishSearch")?.value || "").trim().toLowerCase();
+    if(!box) return;
+    const items = scrapeMenu().filter(it=> !q || it.name.toLowerCase().includes(q) || String(it.price).includes(q));
+    if(countEl) countEl.textContent = String(items.length);
+    box.innerHTML = "";
+    items.forEach((it, idx)=>{
+      const row = document.createElement("label");
+      row.className = "togo-dish-row";
+      row.innerHTML = `
+        <span class="togo-dish-left">
+          <input type="checkbox" data-idx="${idx}">
+          <span class="togo-dish-name">${it.name}</span>
+        </span>
+        <span class="togo-dish-price">${it.price ? it.price + " SLL" : "Menu"}</span>
+      `;
+      const cb = row.querySelector("input");
+      cb.dataset.name = it.name;
+      cb.dataset.price = String(it.price || 0);
+      box.appendChild(row);
+    });
+  }
+
+  function renderCart(){
+    const chips = document.getElementById("togoDishChips");
+    const area = document.getElementById("togoItems");
+    const totalEl = document.getElementById("togoTotalValue");
+    if(!chips || !area || !totalEl) return;
+    chips.innerHTML = "";
+    const lines = [];
+    let total = 0;
+    cart.forEach((entry, key)=>{
+      total += (entry.price || 0) * entry.qty;
+      lines.push(`${entry.qty}x ${entry.name}${entry.price ? ` (${entry.price * entry.qty} SLL)` : ""}`);
+      const chip = document.createElement("span");
+      chip.className = "togo-chip";
+      chip.innerHTML = `${entry.qty}x ${entry.name}${entry.price ? ` - ${entry.price*entry.qty} SLL` : ""} <button type="button" title="Remove">x</button>`;
+      chip.querySelector("button").onclick = ()=>{ cart.delete(key); renderCart(); };
+      chips.appendChild(chip);
+    });
+    area.value = lines.join(", ");
+    totalEl.textContent = `${total.toLocaleString()} SLL`;
+  }
+
+  function addDish(name, price){
+    if(isJunkName(name)) return;
+    const clean = name.trim();
+    const key = clean.toLowerCase();
+    const prev = cart.get(key);
+    cart.set(key, { name:clean, price: price || (prev ? prev.price : 0), qty: (prev ? prev.qty : 0) + 1 });
+    catalog.set(key, { name:clean, price: price || (prev ? prev.price : 0) });
+    saveCatalog();
+    renderCart();
+  }
+
+  function ensureHeaderGroup(){
+    if(document.getElementById("togoPlaceOrderBtn")) return;
+    const aiBtn = Array.from(document.querySelectorAll("button,a")).find(el => /ask ai/i.test((el.textContent||"").trim()));
+    const btn = document.createElement("button");
+    btn.id = "togoPlaceOrderBtn";
+    btn.type = "button";
+    btn.textContent = "Place Your Order";
+    btn.onclick = ()=>{
+      populateChecklist();
+      document.getElementById("togoOrderDrawer").classList.add("open");
+    };
+    if(aiBtn && aiBtn.parentElement){
+      aiBtn.parentElement.insertBefore(btn, aiBtn);
+    } else {
+      document.body.prepend(btn);
+    }
+  }
+
+  function loadOrders(){ try{ return JSON.parse(localStorage.getItem(ORDERS_KEY)||"[]"); }catch{ return []; } }
+  function saveOrders(v){ localStorage.setItem(ORDERS_KEY, JSON.stringify(v)); }
+
+  function bindDrawer(){
+    const drawer = document.getElementById("togoOrderDrawer");
+    document.getElementById("togoCloseDrawer").onclick = ()=> drawer.classList.remove("open");
+    document.getElementById("togoDishSearch").oninput = populateChecklist;
+    document.getElementById("togoRefreshMenuBtn").onclick = ()=>{
+      catalog.clear();
+      localStorage.removeItem(CATALOG_KEY);
+      populateChecklist();
+    };
+    document.getElementById("togoAddSelectedBtn").onclick = ()=>{
+      const checked = document.querySelectorAll("#togoDishChecklist input[type='checkbox']:checked");
+      checked.forEach(cb=>{
+        addDish(cb.dataset.name, parseInt(cb.dataset.price || "0", 10));
+        cb.checked = false;
+      });
+    };
+    document.getElementById("togoSendCashier").onclick = ()=>{
+      const name = document.getElementById("togoCustName").value.trim();
+      const table = document.getElementById("togoTableNo").value.trim();
+      const items = document.getElementById("togoItems").value.trim();
+      const notes = document.getElementById("togoNotes").value.trim();
+      const total = document.getElementById("togoTotalValue").textContent;
+      const st = document.getElementById("togoOrderStatus");
+      if(!name || !table || !items){ st.style.color="#b91c1c"; st.textContent="Enter your name, table number, and at least one dish."; return; }
+      const ticket = { id:"ORD-"+Date.now().toString().slice(-5), time:new Date().toLocaleTimeString(), name, table, items, total, notes };
+      const q = loadOrders(); q.unshift(ticket); saveOrders(q);
+      st.style.color="#065f46"; st.textContent = `Queued ${ticket.id} (${table}, ${name}) - ${total}`;
+      const msg = encodeURIComponent(`TOGO BY LOR ORDER (${ticket.id})\nName: ${name}\nTable: ${table}\nItems: ${items}\nTotal: ${total}\nNotes: ${notes||"None"}`);
+      if(CASHIER_WHATSAPP) window.open(`https://wa.me/${CASHIER_WHATSAPP}?text=${msg}`, "_blank", "noopener");
+    };
+    document.getElementById("togoViewQueue").onclick = ()=>{
+      const q = loadOrders();
+      const st = document.getElementById("togoOrderStatus");
+      st.style.color="#111827";
+      st.textContent = q.length ? q.slice(0,3).map(o=>`${o.id} ${o.table} ${o.name}: ${o.items}`).join(" | ") : "Queue is empty.";
+    };
+  }
+
+  document.addEventListener("click", function(e){
+    const card = e.target.closest("article, .card, .menu-card, [data-item]");
+    if(card && !card.closest("#togoOrderDrawer")){
+      const titleEl = card.querySelector("h2,h3,h4,.title");
+      const title = (titleEl?.textContent || card.dataset.item || "").trim();
+      if(!isJunkName(title)) addDish(title, parsePrice(card.textContent || ""));
+    }
+    // If user clicks a category tab, re-scan after render so new items join the catalog
+    const tab = e.target.closest("button, [role='tab'], a");
+    if(tab && !tab.closest("#togoOrderDrawer")){
+      setTimeout(scrapeMenu, 250);
+    }
+  }, true);
+
+  window.addEventListener("load", ()=>{
+    const oldForm = document.getElementById("togoCashierForm");
+    if(oldForm) oldForm.remove();
+    ensureHeaderGroup();
+    populateChecklist();
+    bindDrawer();
+  });
+})();
+</script>
+<!-- TOGO_UX_FIX_END --></body></html>
