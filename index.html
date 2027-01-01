@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>TOGO by LOR — Wilkinson Road, Freetown</title><style>:root{--bg:#faf7f2;--surface:#fff;--ink:#171717;--muted:#5c5852;--accent:#b91c1c;--border:#e5dfd5;--chip:#f3ede4}*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}header{position:sticky;top:0;background:rgba(250,247,242,.95);border-bottom:1px solid var(--border);padding:14px 20px}.nav,.section,.hero{max-width:1160px;margin:0 auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:28px 20px;align-items:center}@media(max-width:860px){.hero{grid-template-columns:1fr}}.hero img{width:100%;height:280px;object-fit:cover;border-radius:16px;border:1px solid var(--border)}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}.chip{padding:7px 13px;border-radius:999px;background:var(--chip);border:1px solid var(--border);font-weight:600;cursor:pointer}.chip.active{background:var(--ink);color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.cat{font-size:.75rem;text-transform:uppercase;color:var(--accent);font-weight:700}.drawer{position:fixed;right:18px;bottom:18px;width:min(380px,calc(100vw - 36px));background:#fff;border:1px solid var(--border);border-radius:16px;display:none;flex-direction:column;max-height:74vh;box-shadow:0 18px 40px rgba(0,0,0,.16)}.drawer.open{display:flex}.msgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}.msg{padding:9px 12px;border-radius:12px;font-size:.9rem;white-space:pre-line}.bot{background:var(--chip)}.user{background:var(--ink);color:#fff;align-self:flex-end}form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}input,select,button{padding:8px 10px;border-radius:9px;border:1px solid var(--border);font-size:.9rem}button{cursor:pointer;font-weight:600}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}</style><link rel="manifest" href="manifest.json"/><meta name="theme-color" content="#b91c1c"/></head><body><header><div class="nav"><strong>TOGO by LOR <span style="color:#b91c1c">FREETOWN</span></strong><div><a href="#menu" style="margin-right:12px;color:inherit;text-decoration:none;font-weight:600">Menu</a><button class="primary" id="openChat" type="button">Ask AI</button></div></div></header><section class="hero"><div><div class="cat">97 Wilkinson Road, Freetown</div><h1 style="font-size:clamp(2rem,4vw,2.9rem);line-height:1.1;margin:6px 0 12px">Fresh Dining, Bakery, Shawarma &amp; Buckets</h1><p style="color:#5c5852;margin-bottom:16px">Full SLL menu, variant selector, order bag, and local history/menu assistant.</p><button class="primary" id="heroChat" type="button">Chat About Menu &amp; History</button></div><rect width=%22800%22 height=%22450%22 fill=%22%23b91c1c%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22 font-family=%22sans-serif%22>TOGO by LOR</text></svg>'"/></section><section class="section" id="menu" style="padding:12px 20px 64px"><h2>Complete Menu (SLL)</h2><div class="controls" id="bar"><input id="q" type="search" placeholder="Search dishes or SLL..." style="flex:1 1 200px"/></div><div class="grid" id="grid"></div></section><aside class="drawer" id="drawer"><div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><strong>TOGO AI</strong><button id="closeChat" type="button">X</button></div><div class="msgs" id="msgs"><div class="msg bot">Ask about TOGO by LOR history, croissants, shawarma, burgers, pizza, broasted buckets, or kunafa.</div></div><form id="form"><input id="chatIn" type="text" placeholder="Ask a question..." style="flex:1" required/><button class="primary" type="submit">Send</button></form></aside><script>const MENU=[{cat:"Breakfast",name:"Halloumi Cheese Sandwich",desc:"Grilled halloumi, mayo, lettuce & tomato in fresh baguette",p:{Standard:275}},{cat:"Breakfast",name:"Halloumi Pesto Sandwich",desc:"Grilled halloumi, mayo, pesto, rocket & tomato in baguette",p:{Standard:300}},{cat:"Breakfast",name:"Turkey And Cheese Sandwich",desc:"Turkey, melted cheese, lettuce & tomato in multi-cereal bread",p:{Standard:275}},{cat:"Breakfast",name:"Labneh Baguette Sandwich",desc:"Labneh, cucumber, tomato, mint, olives & olive oil",p:{Standard:120}},{cat:"Breakfast",name:"Smoked Salmon Sandwich",desc:"Smoked salmon, cream cheese, rocket, pickles & lemon",p:{Standard:300}},{cat:"Breakfast",name:"Croissants",desc:"Bakery croissants",p:{Plain:80,Zaatar:100,Cheese:120,Chocolate:150,Almond:160,Pistachio:180,"Chocolate Almond":220,"Chocolate Pistachio":220,"Strawberry Cream":250}},{cat:"Breakfast",name:"Pies",desc:"Baked savory pies",p:{"Onion & Tomato":60,Zaatar:100,"Egg & Cheese":100,"Zaatar & Labneh Special":110,"Zaatar & Cheese":120,Cheese:120,"Spicy Cheese":120,Meat:120,"Cheese & Sojuk":150,"Cheese & Martadella":150,"Kafta & Cheese":150}},{cat:"Healthy Options",name:"Avocado Chicken Sandwich",desc:"150g chicken breast, avocado, rocket & light mayo",p:{Standard:180}},{cat:"Healthy Options",name:"Grilled Shrimp Sandwich",desc:"Charcoal-grilled shrimp, rocca, jalapeno & tartare",p:{Standard:180}},{cat:"Healthy Options",name:"Tuna Avocado Sandwich",desc:"150g tuna, avocado, lettuce & light mayo",p:{Standard:250}},{cat:"Healthy Options",name:"Avocado Steak Sandwich",desc:"150g beef steak, avocado, rocket & light mayo",p:{Standard:275}},{cat:"Healthy Options",name:"Grilled Chicken Breast Plate",desc:"220g chicken, rice/potatoes & veg",p:{Standard:250}},{cat:"Healthy Options",name:"Grilled Fish Plate",desc:"200g barracuda, rice/potatoes & veg",p:{Standard:300}},{cat:"Healthy Options",name:"Grilled Steak Plate",desc:"180g steak, rice/potatoes & veg",p:{Standard:320}},{cat:"Healthy Options",name:"Grilled Shrimp Plate",desc:"180g shrimp, rice/potatoes & veg",p:{Standard:320}},{cat:"Healthy Options",name:"Grilled Salmon Plate",desc:"180g salmon, rice/potatoes & veg",p:{Standard:520}},{cat:"Shawarma",name:"Chicken Shawarma Sandwich",desc:"Choice of bread",p:{Lebanese:140,Markouk:175,Croissant:160}},{cat:"Shawarma",name:"Chicken Shawarma Plate",desc:"Plated chicken shawarma",p:{Standard:300}},{cat:"Shawarma",name:"Chicken Shawarma Fried Rice",desc:"Shawarma, veg fried rice, coleslaw & fries",p:{Standard:350}},{cat:"Shawarma",name:"Chicken Shawarma Sandwich Box",desc:"2 sandwiches, fries, garlic & pickles",p:{Standard:375}},{cat:"Shawarma",name:"Beef Shawarma Sandwich",desc:"Choice of bread",p:{Lebanese:160,Markouk:210,Croissant:180}},{cat:"Shawarma",name:"Beef Shawarma Plate",desc:"Plated beef shawarma",p:{Standard:400}},{cat:"Shawarma",name:"Beef Shawarma Fried Rice",desc:"Shawarma, veg fried rice, coleslaw & fries",p:{Standard:400}},{cat:"Shawarma",name:"Beef Shawarma Sandwich Box",desc:"2 sandwiches, fries, taratour & pickles",p:{Standard:500}},{cat:"Shawarma",name:"Mix Shawarma Sandwich Box",desc:"1 beef, 1 chicken, fries & sauces",p:{Standard:450}},{cat:"Sandwiches",name:"Chicken Escalope Sandwich",desc:"Crispy chicken escalope",p:{Standard:160}},{cat:"Sandwiches",name:"Creamy Chicken Sandwich",desc:"Creamy chicken filling",p:{Standard:160}},{cat:"Sandwiches",name:"Crispy Chicken Sandwich",desc:"Crispy chicken",p:{Standard:160}},{cat:"Sandwiches",name:"Chicken Sub Sandwich",desc:"Sub-style chicken",p:{Standard:180}},{cat:"Sandwiches",name:"Fahita Sandwich",desc:"Seasoned fajita",p:{Standard:180}},{cat:"Sandwiches",name:"Francisco Sandwich",desc:"Francisco-style",p:{Standard:180}},{cat:"Sandwiches",name:"Twister Sandwich",desc:"Tortilla wrap",p:{Standard:180}},{cat:"Sandwiches",name:"Grilled Chicken Sandwich",desc:"Lebanese bread",p:{Standard:180}},{cat:"Sandwiches",name:"Grilled Shrimp Sandwich",desc:"Lebanese bread",p:{Standard:180}},{cat:"Sandwiches",name:"Kabab Sandwich",desc:"Lebanese bread",p:{Standard:180}},{cat:"Sandwiches",name:"Philadelphia Sandwich",desc:"Philadelphia-style",p:{Standard:200}},{cat:"Sandwiches",name:"Philly Steak Sandwich",desc:"Philly steak",p:{Standard:200}},{cat:"Sandwiches",name:"Crispy Shrimp Sandwich",desc:"Crispy shrimp",p:{Standard:200}},{cat:"Sandwiches",name:"Rosto Sandwich",desc:"Roast beef",p:{Standard:240}},{cat:"Burgers",name:"Chicken Burger",desc:"Classic chicken",p:{Standard:140}},{cat:"Burgers",name:"Classic Beef Burger",desc:"Beef patty",p:{Standard:160}},{cat:"Burgers",name:"Lebanese Burger",desc:"Spiced Lebanese",p:{Standard:160}},{cat:"Burgers",name:"Zinger Burger",desc:"Crispy spicy",p:{Standard:160}},{cat:"Burgers",name:"Grilled Chicken Burger",desc:"Char-grilled",p:{Standard:160}},{cat:"Burgers",name:"Classic Double Smashed Burger",desc:"Double smashed",p:{Standard:180}},{cat:"Burgers",name:"American Burger",desc:"American-style",p:{Standard:180}},{cat:"Burgers",name:"Honey Glaze Burger",desc:"Honey glaze",p:{Standard:180}},{cat:"Burgers",name:"Chicken Mozzarella",desc:"Mozzarella chicken",p:{Standard:180}},{cat:"Burgers",name:"Big Mac Burger",desc:"Layered burger",p:{Standard:180}},{cat:"Burgers",name:"Double Truffle Smashed Burger",desc:"Double truffle",p:{Standard:200}},{cat:"Burgers",name:"Truffle Mushroom Burger",desc:"Mushroom truffle",p:{Standard:200}},{cat:"Burgers",name:"Swiss Mushroom Burger",desc:"Swiss mushroom",p:{Standard:200}},{cat:"Burgers",name:"Truffle Parmesan Crispy Chicken",desc:"Parmesan truffle",p:{Standard:200}},{cat:"Burgers",name:"Fish Burger",desc:"Crispy fish",p:{Standard:220}},{cat:"Burgers",name:"Brisket Burger",desc:"Slow-cooked brisket",p:{Standard:240}},{cat:"Burgers",name:"Nashville Chicken Burger",desc:"Hot Nashville",p:{Standard:240}},{cat:"Burgers",name:"Korean Burger",desc:"Sweet & spicy",p:{Standard:240}},{cat:"Pizza",name:"Margarita Pizza",desc:"Tomato & cheese",p:{Standard:300}},{cat:"Pizza",name:"Vegetable Pizza",desc:"Vegetables",p:{Standard:350}},{cat:"Pizza",name:"Shrimps Pizza",desc:"Shrimp",p:{Standard:360}},{cat:"Pizza",name:"BBQ Chicken Pizza",desc:"BBQ chicken",p:{Standard:360}},{cat:"Pizza",name:"To Go Special Steak Pizza",desc:"Special steak",p:{Standard:400}},{cat:"Pizza",name:"Four Cheese Pizza",desc:"Four cheeses",p:{Standard:450}},{cat:"Pizza",name:"Pepperoni Pizza",desc:"Pepperoni",p:{Standard:450}},{cat:"Pasta & Noodles",name:"Spaghetti Bolognese Pasta",desc:"Meat ragu",p:{Standard:350}},{cat:"Pasta & Noodles",name:"Spaghetti Escalope Pasta",desc:"With escalope",p:{Standard:350}},{cat:"Pasta & Noodles",name:"Fettuccine Alfredo Pasta",desc:"Creamy Alfredo",p:{Standard:420}},{cat:"Pasta & Noodles",name:"Vegetable Chinese Noodles",desc:"Veg noodles",p:{Standard:220}},{cat:"Pasta & Noodles",name:"Chicken Noodles",desc:"Chicken noodles",p:{Standard:250}},{cat:"Pasta & Noodles",name:"Beef Noodles",desc:"Beef noodles",p:{Standard:300}},{cat:"Pasta & Noodles",name:"Shrimps Chinese Noodles",desc:"Shrimp noodles",p:{Standard:320}},{cat:"Broasted Chicken",name:"Solo Wing Box",desc:"5 pcs wings, fries & garlic",p:{Standard:220}},{cat:"Broasted Chicken",name:"Strip Lovers",desc:"5 pcs strips, fries, coleslaw, garlic & bun",p:{Standard:300}},{cat:"Broasted Chicken",name:"Wing Share Box",desc:"9 pcs wings, 2 fries & 2 garlic",p:{Standard:360}},{cat:"Broasted Chicken",name:"The Classic Meal",desc:"4 pcs chicken, fries, coleslaw, garlic & bun",p:{Standard:450}},{cat:"Broasted Chicken",name:"Strip Share Box",desc:"9 pcs strips, 2 fries, 2 coleslaw, 2 garlic & 3 buns",p:{Standard:520}},{cat:"Broasted Chicken",name:"Wing Party Bucket",desc:"16 pcs wings, family fries & 2 garlic",p:{Standard:600}},{cat:"Broasted Chicken",name:"Family Chicken Bucket",desc:"12 pcs chicken, family fries, 3 coleslaw, 3 garlic & 4 buns",p:{Standard:1100}},{cat:"Broasted Chicken",name:"Grand Bucket",desc:"16 pcs chicken, family fries, 4 coleslaw, 4 garlic & 6 buns",p:{Standard:1400}},{cat:"Kunafa",name:"Kunafa Wrap",desc:"Sweet wrap",p:{Standard:160}},{cat:"Kunafa",name:"Kunafa Plate",desc:"Plated kunafa",p:{Standard:240}},{cat:"Kunafa",name:"Kunafa Tray",desc:"Sharing tray",p:{Standard:1200}}];let active="All";const bar=document.getElementById("bar"),q=document.getElementById("q"),grid=document.getElementById("grid");["All",...new Set(MENU.map(x=>x.cat))].forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip"+(c==="All"?" active":"");b.textContent=c;b.onclick=()=>{active=c;[...bar.querySelectorAll(".chip")].forEach(x=>x.classList.toggle("active",x.textContent===c));draw()};bar.insertBefore(b,q)});function draw(){const s=q.value.trim().toLowerCase();grid.innerHTML="";MENU.filter(x=>(active==="All"||x.cat===active)&&(!s||`${x.name} ${x.desc} ${x.cat}`.toLowerCase().includes(s))).forEach(x=>{const e=Object.entries(x.p);const d=document.createElement("article");d.className="card";d.innerHTML=`<div><div class="cat">${x.cat}</div><div style="font-weight:700">${x.name}</div><div style="color:#5c5852;font-size:.88rem">${x.desc}</div></div><div>${e.length>1?`<select>${e.map(([k,v])=>`<option value="${v}">${k} - ${v} SLL</option>`).join("")}</select>`:`<strong>${e[0][1]} SLL</strong>`}</div>`;grid.appendChild(d)})}q.oninput=draw;draw();const dr=document.getElementById("drawer"),tg=()=>dr.classList.toggle("open");document.getElementById("openChat").onclick=tg;document.getElementById("heroChat").onclick=tg;document.getElementById("closeChat").onclick=tg;const msgs=document.getElementById("msgs");document.getElementById("form").onsubmit=ev=>{ev.preventDefault();const inp=document.getElementById("chatIn"),t=inp.value.trim();if(!t)return;msgs.innerHTML+=`<div class="msg user">${t}</div>`;const low=t.toLowerCase();let rep=low.includes("history")||low.includes("wilkinson")?"TOGO by LOR operates on Wilkinson Road, Freetown, serving bakery items, shawarma, burgers, pizza, broasted chicken, and kunafa.":MENU.filter(x=>`${x.name} ${x.cat} ${x.desc}`.toLowerCase().includes(low)).slice(0,5).map(x=>`${x.name}: ${Object.entries(x.p).map(([k,v])=>`${k} ${v} SLL`).join(", ")}`).join("\n")||"Try asking about history, croissants, pies, shawarma, burgers, pizza, broasted, or kunafa.";msgs.innerHTML+=`<div class="msg bot">${rep}</div>`;msgs.scrollTop=msgs.scrollHeight;inp.value=""};</script><script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js");}</script><script>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>TOGO by LOR ï¿½ Wilkinson Road, Freetown</title><style>:root{--bg:#faf7f2;--surface:#fff;--ink:#171717;--muted:#5c5852;--accent:#b91c1c;--border:#e5dfd5;--chip:#f3ede4}*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}header{position:sticky;top:0;background:rgba(250,247,242,.95);border-bottom:1px solid var(--border);padding:14px 20px}.nav,.section,.hero{max-width:1160px;margin:0 auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:28px 20px;align-items:center}@media(max-width:860px){.hero{grid-template-columns:1fr}}.hero img{width:100%;height:280px;object-fit:cover;border-radius:16px;border:1px solid var(--border)}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}.chip{padding:7px 13px;border-radius:999px;background:var(--chip);border:1px solid var(--border);font-weight:600;cursor:pointer}.chip.active{background:var(--ink);color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.cat{font-size:.75rem;text-transform:uppercase;color:var(--accent);font-weight:700}.drawer{position:fixed;right:18px;bottom:18px;width:min(380px,calc(100vw - 36px));background:#fff;border:1px solid var(--border);border-radius:16px;display:none;flex-direction:column;max-height:74vh;box-shadow:0 18px 40px rgba(0,0,0,.16)}.drawer.open{display:flex}.msgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}.msg{padding:9px 12px;border-radius:12px;font-size:.9rem;white-space:pre-line}.bot{background:var(--chip)}.user{background:var(--ink);color:#fff;align-self:flex-end}form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}input,select,button{padding:8px 10px;border-radius:9px;border:1px solid var(--border);font-size:.9rem}button{cursor:pointer;font-weight:600}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}</style><link rel="manifest" href="manifest.json"/><meta name="theme-color" content="#b91c1c"/></head><body><header><div class="nav"><strong>TOGO by LOR <span style="color:#b91c1c">FREETOWN</span></strong><div><a href="#menu" style="margin-right:12px;color:inherit;text-decoration:none;font-weight:600">Menu</a><button class="primary" id="openChat" type="button">Ask AI</button></div></div></header><section class="hero"><div><div class="cat">97 Wilkinson Road, Freetown</div><h1 style="font-size:clamp(2rem,4vw,2.9rem);line-height:1.1;margin:6px 0 12px">Fresh Dining, Bakery, Shawarma &amp; Buckets</h1><p style="color:#5c5852;margin-bottom:16px">Full SLL menu, variant selector, order bag, and local history/menu assistant.</p><button class="primary" id="heroChat" type="button">Chat About Menu &amp; History</button></div><rect width=%22800%22 height=%22450%22 fill=%22%23b91c1c%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22 font-family=%22sans-serif%22>TOGO by LOR</text></svg>'"/></section><section class="section" id="menu" style="padding:12px 20px 64px"><h2>Complete Menu (SLL)</h2><div class="controls" id="bar"><input id="q" type="search" placeholder="Search dishes or SLL..." style="flex:1 1 200px"/></div><div class="grid" id="grid"></div></section><aside class="drawer" id="drawer"><div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><strong>TOGO AI</strong><button id="closeChat" type="button">X</button></div><div class="msgs" id="msgs"><div class="msg bot">Ask about TOGO by LOR history, croissants, shawarma, burgers, pizza, broasted buckets, or kunafa.</div></div><form id="form"><input id="chatIn" type="text" placeholder="Ask a question..." style="flex:1" required/><button class="primary" type="submit">Send</button></form></aside><script>const MENU=[{cat:"Breakfast",name:"Halloumi Cheese Sandwich",desc:"Grilled halloumi, mayo, lettuce & tomato in fresh baguette",p:{Standard:275}},{cat:"Breakfast",name:"Halloumi Pesto Sandwich",desc:"Grilled halloumi, mayo, pesto, rocket & tomato in baguette",p:{Standard:300}},{cat:"Breakfast",name:"Turkey And Cheese Sandwich",desc:"Turkey, melted cheese, lettuce & tomato in multi-cereal bread",p:{Standard:275}},{cat:"Breakfast",name:"Labneh Baguette Sandwich",desc:"Labneh, cucumber, tomato, mint, olives & olive oil",p:{Standard:120}},{cat:"Breakfast",name:"Smoked Salmon Sandwich",desc:"Smoked salmon, cream cheese, rocket, pickles & lemon",p:{Standard:300}},{cat:"Breakfast",name:"Croissants",desc:"Bakery croissants",p:{Plain:80,Zaatar:100,Cheese:120,Chocolate:150,Almond:160,Pistachio:180,"Chocolate Almond":220,"Chocolate Pistachio":220,"Strawberry Cream":250}},{cat:"Breakfast",name:"Pies",desc:"Baked savory pies",p:{"Onion & Tomato":60,Zaatar:100,"Egg & Cheese":100,"Zaatar & Labneh Special":110,"Zaatar & Cheese":120,Cheese:120,"Spicy Cheese":120,Meat:120,"Cheese & Sojuk":150,"Cheese & Martadella":150,"Kafta & Cheese":150}},{cat:"Healthy Options",name:"Avocado Chicken Sandwich",desc:"150g chicken breast, avocado, rocket & light mayo",p:{Standard:180}},{cat:"Healthy Options",name:"Grilled Shrimp Sandwich",desc:"Charcoal-grilled shrimp, rocca, jalapeno & tartare",p:{Standard:180}},{cat:"Healthy Options",name:"Tuna Avocado Sandwich",desc:"150g tuna, avocado, lettuce & light mayo",p:{Standard:250}},{cat:"Healthy Options",name:"Avocado Steak Sandwich",desc:"150g beef steak, avocado, rocket & light mayo",p:{Standard:275}},{cat:"Healthy Options",name:"Grilled Chicken Breast Plate",desc:"220g chicken, rice/potatoes & veg",p:{Standard:250}},{cat:"Healthy Options",name:"Grilled Fish Plate",desc:"200g barracuda, rice/potatoes & veg",p:{Standard:300}},{cat:"Healthy Options",name:"Grilled Steak Plate",desc:"180g steak, rice/potatoes & veg",p:{Standard:320}},{cat:"Healthy Options",name:"Grilled Shrimp Plate",desc:"180g shrimp, rice/potatoes & veg",p:{Standard:320}},{cat:"Healthy Options",name:"Grilled Salmon Plate",desc:"180g salmon, rice/potatoes & veg",p:{Standard:520}},{cat:"Shawarma",name:"Chicken Shawarma Sandwich",desc:"Choice of bread",p:{Lebanese:140,Markouk:175,Croissant:160}},{cat:"Shawarma",name:"Chicken Shawarma Plate",desc:"Plated chicken shawarma",p:{Standard:300}},{cat:"Shawarma",name:"Chicken Shawarma Fried Rice",desc:"Shawarma, veg fried rice, coleslaw & fries",p:{Standard:350}},{cat:"Shawarma",name:"Chicken Shawarma Sandwich Box",desc:"2 sandwiches, fries, garlic & pickles",p:{Standard:375}},{cat:"Shawarma",name:"Beef Shawarma Sandwich",desc:"Choice of bread",p:{Lebanese:160,Markouk:210,Croissant:180}},{cat:"Shawarma",name:"Beef Shawarma Plate",desc:"Plated beef shawarma",p:{Standard:400}},{cat:"Shawarma",name:"Beef Shawarma Fried Rice",desc:"Shawarma, veg fried rice, coleslaw & fries",p:{Standard:400}},{cat:"Shawarma",name:"Beef Shawarma Sandwich Box",desc:"2 sandwiches, fries, taratour & pickles",p:{Standard:500}},{cat:"Shawarma",name:"Mix Shawarma Sandwich Box",desc:"1 beef, 1 chicken, fries & sauces",p:{Standard:450}},{cat:"Sandwiches",name:"Chicken Escalope Sandwich",desc:"Crispy chicken escalope",p:{Standard:160}},{cat:"Sandwiches",name:"Creamy Chicken Sandwich",desc:"Creamy chicken filling",p:{Standard:160}},{cat:"Sandwiches",name:"Crispy Chicken Sandwich",desc:"Crispy chicken",p:{Standard:160}},{cat:"Sandwiches",name:"Chicken Sub Sandwich",desc:"Sub-style chicken",p:{Standard:180}},{cat:"Sandwiches",name:"Fahita Sandwich",desc:"Seasoned fajita",p:{Standard:180}},{cat:"Sandwiches",name:"Francisco Sandwich",desc:"Francisco-style",p:{Standard:180}},{cat:"Sandwiches",name:"Twister Sandwich",desc:"Tortilla wrap",p:{Standard:180}},{cat:"Sandwiches",name:"Grilled Chicken Sandwich",desc:"Lebanese bread",p:{Standard:180}},{cat:"Sandwiches",name:"Grilled Shrimp Sandwich",desc:"Lebanese bread",p:{Standard:180}},{cat:"Sandwiches",name:"Kabab Sandwich",desc:"Lebanese bread",p:{Standard:180}},{cat:"Sandwiches",name:"Philadelphia Sandwich",desc:"Philadelphia-style",p:{Standard:200}},{cat:"Sandwiches",name:"Philly Steak Sandwich",desc:"Philly steak",p:{Standard:200}},{cat:"Sandwiches",name:"Crispy Shrimp Sandwich",desc:"Crispy shrimp",p:{Standard:200}},{cat:"Sandwiches",name:"Rosto Sandwich",desc:"Roast beef",p:{Standard:240}},{cat:"Burgers",name:"Chicken Burger",desc:"Classic chicken",p:{Standard:140}},{cat:"Burgers",name:"Classic Beef Burger",desc:"Beef patty",p:{Standard:160}},{cat:"Burgers",name:"Lebanese Burger",desc:"Spiced Lebanese",p:{Standard:160}},{cat:"Burgers",name:"Zinger Burger",desc:"Crispy spicy",p:{Standard:160}},{cat:"Burgers",name:"Grilled Chicken Burger",desc:"Char-grilled",p:{Standard:160}},{cat:"Burgers",name:"Classic Double Smashed Burger",desc:"Double smashed",p:{Standard:180}},{cat:"Burgers",name:"American Burger",desc:"American-style",p:{Standard:180}},{cat:"Burgers",name:"Honey Glaze Burger",desc:"Honey glaze",p:{Standard:180}},{cat:"Burgers",name:"Chicken Mozzarella",desc:"Mozzarella chicken",p:{Standard:180}},{cat:"Burgers",name:"Big Mac Burger",desc:"Layered burger",p:{Standard:180}},{cat:"Burgers",name:"Double Truffle Smashed Burger",desc:"Double truffle",p:{Standard:200}},{cat:"Burgers",name:"Truffle Mushroom Burger",desc:"Mushroom truffle",p:{Standard:200}},{cat:"Burgers",name:"Swiss Mushroom Burger",desc:"Swiss mushroom",p:{Standard:200}},{cat:"Burgers",name:"Truffle Parmesan Crispy Chicken",desc:"Parmesan truffle",p:{Standard:200}},{cat:"Burgers",name:"Fish Burger",desc:"Crispy fish",p:{Standard:220}},{cat:"Burgers",name:"Brisket Burger",desc:"Slow-cooked brisket",p:{Standard:240}},{cat:"Burgers",name:"Nashville Chicken Burger",desc:"Hot Nashville",p:{Standard:240}},{cat:"Burgers",name:"Korean Burger",desc:"Sweet & spicy",p:{Standard:240}},{cat:"Pizza",name:"Margarita Pizza",desc:"Tomato & cheese",p:{Standard:300}},{cat:"Pizza",name:"Vegetable Pizza",desc:"Vegetables",p:{Standard:350}},{cat:"Pizza",name:"Shrimps Pizza",desc:"Shrimp",p:{Standard:360}},{cat:"Pizza",name:"BBQ Chicken Pizza",desc:"BBQ chicken",p:{Standard:360}},{cat:"Pizza",name:"To Go Special Steak Pizza",desc:"Special steak",p:{Standard:400}},{cat:"Pizza",name:"Four Cheese Pizza",desc:"Four cheeses",p:{Standard:450}},{cat:"Pizza",name:"Pepperoni Pizza",desc:"Pepperoni",p:{Standard:450}},{cat:"Pasta & Noodles",name:"Spaghetti Bolognese Pasta",desc:"Meat ragu",p:{Standard:350}},{cat:"Pasta & Noodles",name:"Spaghetti Escalope Pasta",desc:"With escalope",p:{Standard:350}},{cat:"Pasta & Noodles",name:"Fettuccine Alfredo Pasta",desc:"Creamy Alfredo",p:{Standard:420}},{cat:"Pasta & Noodles",name:"Vegetable Chinese Noodles",desc:"Veg noodles",p:{Standard:220}},{cat:"Pasta & Noodles",name:"Chicken Noodles",desc:"Chicken noodles",p:{Standard:250}},{cat:"Pasta & Noodles",name:"Beef Noodles",desc:"Beef noodles",p:{Standard:300}},{cat:"Pasta & Noodles",name:"Shrimps Chinese Noodles",desc:"Shrimp noodles",p:{Standard:320}},{cat:"Broasted Chicken",name:"Solo Wing Box",desc:"5 pcs wings, fries & garlic",p:{Standard:220}},{cat:"Broasted Chicken",name:"Strip Lovers",desc:"5 pcs strips, fries, coleslaw, garlic & bun",p:{Standard:300}},{cat:"Broasted Chicken",name:"Wing Share Box",desc:"9 pcs wings, 2 fries & 2 garlic",p:{Standard:360}},{cat:"Broasted Chicken",name:"The Classic Meal",desc:"4 pcs chicken, fries, coleslaw, garlic & bun",p:{Standard:450}},{cat:"Broasted Chicken",name:"Strip Share Box",desc:"9 pcs strips, 2 fries, 2 coleslaw, 2 garlic & 3 buns",p:{Standard:520}},{cat:"Broasted Chicken",name:"Wing Party Bucket",desc:"16 pcs wings, family fries & 2 garlic",p:{Standard:600}},{cat:"Broasted Chicken",name:"Family Chicken Bucket",desc:"12 pcs chicken, family fries, 3 coleslaw, 3 garlic & 4 buns",p:{Standard:1100}},{cat:"Broasted Chicken",name:"Grand Bucket",desc:"16 pcs chicken, family fries, 4 coleslaw, 4 garlic & 6 buns",p:{Standard:1400}},{cat:"Kunafa",name:"Kunafa Wrap",desc:"Sweet wrap",p:{Standard:160}},{cat:"Kunafa",name:"Kunafa Plate",desc:"Plated kunafa",p:{Standard:240}},{cat:"Kunafa",name:"Kunafa Tray",desc:"Sharing tray",p:{Standard:1200}}];let active="All";const bar=document.getElementById("bar"),q=document.getElementById("q"),grid=document.getElementById("grid");["All",...new Set(MENU.map(x=>x.cat))].forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip"+(c==="All"?" active":"");b.textContent=c;b.onclick=()=>{active=c;[...bar.querySelectorAll(".chip")].forEach(x=>x.classList.toggle("active",x.textContent===c));draw()};bar.insertBefore(b,q)});function draw(){const s=q.value.trim().toLowerCase();grid.innerHTML="";MENU.filter(x=>(active==="All"||x.cat===active)&&(!s||`${x.name} ${x.desc} ${x.cat}`.toLowerCase().includes(s))).forEach(x=>{const e=Object.entries(x.p);const d=document.createElement("article");d.className="card";d.innerHTML=`<div><div class="cat">${x.cat}</div><div style="font-weight:700">${x.name}</div><div style="color:#5c5852;font-size:.88rem">${x.desc}</div></div><div>${e.length>1?`<select>${e.map(([k,v])=>`<option value="${v}">${k} - ${v} SLL</option>`).join("")}</select>`:`<strong>${e[0][1]} SLL</strong>`}</div>`;grid.appendChild(d)})}q.oninput=draw;draw();const dr=document.getElementById("drawer"),tg=()=>dr.classList.toggle("open");document.getElementById("openChat").onclick=tg;document.getElementById("heroChat").onclick=tg;document.getElementById("closeChat").onclick=tg;const msgs=document.getElementById("msgs");document.getElementById("form").onsubmit=ev=>{ev.preventDefault();const inp=document.getElementById("chatIn"),t=inp.value.trim();if(!t)return;msgs.innerHTML+=`<div class="msg user">${t}</div>`;const low=t.toLowerCase();let rep=low.includes("history")||low.includes("wilkinson")?"TOGO by LOR operates on Wilkinson Road, Freetown, serving bakery items, shawarma, burgers, pizza, broasted chicken, and kunafa.":MENU.filter(x=>`${x.name} ${x.cat} ${x.desc}`.toLowerCase().includes(low)).slice(0,5).map(x=>`${x.name}: ${Object.entries(x.p).map(([k,v])=>`${k} ${v} SLL`).join(", ")}`).join("\n")||"Try asking about history, croissants, pies, shawarma, burgers, pizza, broasted, or kunafa.";msgs.innerHTML+=`<div class="msg bot">${rep}</div>`;msgs.scrollTop=msgs.scrollHeight;inp.value=""};</script><script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js");}</script><script>
 (function(){
   const CASHIER_WHATSAPP = "23200000000"; // Replace with guardian/cashier WhatsApp number (country code + number, no +)
   const KB = [
@@ -18,8 +18,8 @@
     if(!s) return "Ask anything about TOGO by LOR, or type an order like: 2 Shawarma, no pickles, Table 4, Ali.";
     for(const item of KB){ if(item.k.some(w=>s.includes(w))) return item.a; }
     if(s.includes("price")||s.includes("cost")||s.includes("how much")) return "Prices are shown on each menu card. Click any item to add it, or type what you want and your table number to send to the cashier.";
-    if(s.includes("halal")||s.includes("spicy")||s.includes("allerg")) return "Let us know any spice, allergy, or prep requests in the Order Notes box—it goes straight to the cashier ticket.";
-    return "Got it—I can help with menu items, Wilkinson Road info, or sending an order straight to the cashier. Include your items, name, and table number below to submit.";
+    if(s.includes("halal")||s.includes("spicy")||s.includes("allerg")) return "Let us know any spice, allergy, or prep requests in the Order Notes boxï¿½it goes straight to the cashier ticket.";
+    return "Got itï¿½I can help with menu items, Wilkinson Road info, or sending an order straight to the cashier. Include your items, name, and table number below to submit.";
   }
 
   function ensureOrderUI(box){
@@ -103,19 +103,26 @@
 </script><!-- TOGO_UX_FIX_START -->
 <style>
   #togoPlaceOrderBtn{padding:8px 14px;border:0;border-radius:8px;background:#b91c1c;color:#fff;font-weight:700;cursor:pointer;}
-  #togoOrderDrawer{position:fixed;top:64px;right:16px;bottom:16px;width:min(520px,calc(100vw - 32px));background:#fff;border:1px solid #d1d5db;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.22);z-index:9999;display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif;}
+  #togoOrderDrawer{position:fixed;top:64px;right:16px;bottom:16px;width:min(540px,calc(100vw - 32px));background:#fff;border:1px solid #d1d5db;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.22);z-index:9999;display:none;flex-direction:column;overflow:hidden;font-family:system-ui,sans-serif;}
   #togoOrderDrawer.open{display:flex;}
   #togoOrderDrawer .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111827;color:#fff;font-weight:700;font-size:15px;flex:0 0 auto;}
   #togoOrderDrawer .bd{padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;flex:1 1 auto;}
-  #togoOrderDrawer label{font-size:12px;font-weight:700;color:#374151;display:block;margin-bottom:4px;}
-  #togoOrderDrawer input,#togoOrderDrawer textarea,#togoOrderDrawer select{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;color:#111827;}
+  #togoOrderDrawer label.lbl{font-size:12px;font-weight:700;color:#374151;display:block;margin-bottom:4px;}
+  #togoOrderDrawer input,#togoOrderDrawer textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;color:#111827;}
   #togoOrderDrawer .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  #togoDishPickerWrap{border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;padding:8px;display:grid;gap:6px;}
-  #togoDishSelect{min-height:132px;padding:6px;border-radius:8px;}
+  #togoDishPickerWrap{border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;padding:8px;display:grid;gap:8px;}
+  #togoDishChecklist{max-height:190px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:4px;}
+  .togo-dish-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px;}
+  .togo-dish-row:last-child{border-bottom:0;}
+  .togo-dish-row:hover{background:#fef2f2;}
+  .togo-dish-left{display:flex;align-items:center;gap:8px;min-width:0;}
+  .togo-dish-left input{width:auto;margin:0;cursor:pointer;}
+  .togo-dish-name{font-weight:600;color:#111827;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .togo-dish-price{font-weight:700;color:#991b1b;white-space:nowrap;font-size:12px;}
   #togoDishChips{display:flex;flex-wrap:wrap;gap:6px;}
   .togo-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:#fee2e2;color:#991b1b;font-size:12px;font-weight:600;}
   .togo-chip button{border:0;background:none;color:#991b1b;font-weight:800;cursor:pointer;padding:0;line-height:1;}
-  #togoOrderTotal{font-size:13px;font-weight:800;color:#111827;display:flex;justify-content:space-between;padding:6px 2px;}
+  #togoOrderTotal{font-size:13px;font-weight:800;color:#111827;display:flex;justify-content:space-between;padding:4px 2px;}
   #togoOrderDrawer .acts{display:flex;gap:8px;margin-top:auto;padding-top:4px;}
   #togoOrderDrawer button.primary{flex:1;padding:11px;border:0;border-radius:8px;background:#b91c1c;color:#fff;font-weight:700;cursor:pointer;}
   #togoOrderDrawer button.sec{padding:11px 14px;border:0;border-radius:8px;background:#374151;color:#fff;font-weight:600;cursor:pointer;}
@@ -128,32 +135,32 @@
   <div class="bd">
     <div class="row2">
       <div>
-        <label for="togoCustName">Your name *</label>
+        <label class="lbl" for="togoCustName">Your name *</label>
         <input id="togoCustName" placeholder="e.g. Aminata">
       </div>
       <div>
-        <label for="togoTableNo">Table number *</label>
+        <label class="lbl" for="togoTableNo">Table number *</label>
         <input id="togoTableNo" placeholder="e.g. Table 4">
       </div>
     </div>
 
     <div id="togoDishPickerWrap">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <label for="togoDishSelect" style="margin:0;">Select multiple dishes &amp; prices (click or Ctrl/Cmd-click)</label>
-        <button id="togoAddSelectedBtn" type="button" style="padding:5px 10px;border:0;border-radius:6px;background:#111827;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">+ Add Selected</button>
+        <span class="lbl" style="margin:0;">Pick multiple dishes &amp; prices (click checkboxes)</span>
+        <button id="togoAddSelectedBtn" type="button" style="padding:5px 10px;border:0;border-radius:6px;background:#111827;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">+ Add Checked</button>
       </div>
-      <select id="togoDishSelect" multiple size="6"></select>
+      <div id="togoDishChecklist"></div>
       <div id="togoDishChips"></div>
       <div id="togoOrderTotal"><span>Estimated Total</span><span id="togoTotalValue">0 SLL</span></div>
     </div>
 
     <div>
-      <label for="togoItems">Items &amp; QTY (click any menu card to add)</label>
-      <textarea id="togoItems" rows="3" placeholder="Click any menu card or select dishes above..."></textarea>
+      <label class="lbl" for="togoItems">Items &amp; QTY (click any menu card to add)</label>
+      <textarea id="togoItems" rows="3" placeholder="Click any menu card or check dishes above..."></textarea>
     </div>
 
     <div>
-      <label for="togoNotes">Extras, spice level, allergies, notes</label>
+      <label class="lbl" for="togoNotes">Extras, spice level, allergies, notes</label>
       <input id="togoNotes" placeholder="e.g. Less spicy, extra garlic sauce">
     </div>
 
@@ -166,7 +173,7 @@
 </div>
 <script>
 (function(){
-  const CASHIER_WHATSAPP = "23230334433"; // Replace with cashier WhatsApp number (country code + digits, no +)
+  const CASHIER_WHATSAPP = "23230334433";
   const ORDERS_KEY = "togo_lor_cashier_orders_v1";
   const FALLBACK_MENU = [
     {name:"Turkey And Cheese Sandwich",price:275},{name:"Labneh Baguette Sandwich",price:120},
@@ -176,8 +183,16 @@
   const cart = new Map();
 
   function parsePrice(text){
-    const m = (text||"").match(/(\d[\d,]*)\s*(SLL|Le|SLE)?/i);
+    const m = (text||"").match(/(\d[\d,]*)\s*(?:SLL|Le|SLE)/i);
     return m ? parseInt(m[1].replace(/,/g,""),10) : 0;
+  }
+
+  function isJunkName(name){
+    const t = (name||"").trim();
+    if(!t || t.length > 75) return true;
+    if(/^\d[\d,\s]*(\s*(SLL|Le|SLE))?$/i.test(t)) return true;
+    if(/^(menu|place your order|ask ai|queue|send to cashier)$/i.test(t)) return true;
+    return false;
   }
 
   function scrapeMenu(){
@@ -185,36 +200,35 @@
     const seen = new Set();
     document.querySelectorAll("article, .card, .menu-card, [data-item]").forEach(card=>{
       if(card.closest("#togoOrderDrawer")) return;
-      const titleEl = card.querySelector("h2,h3,h4,.title,strong");
+      const titleEl = card.querySelector("h2,h3,h4,.title");
       const name = (titleEl?.textContent || card.dataset.item || "").trim();
-      if(!name || name.length > 80) return;
+      if(isJunkName(name)) return;
       const price = parsePrice(card.textContent || "");
       const key = name.toLowerCase();
       if(!seen.has(key)){ seen.add(key); found.push({name,price}); }
     });
-    document.querySelectorAll("select option").forEach(opt=>{
-      if(opt.closest("#togoOrderDrawer")) return;
-      const raw = (opt.textContent||"").trim();
-      if(raw && /\d+\s*SLL/i.test(raw)){
-        const price = parsePrice(raw);
-        const name = raw.replace(/\s*-\s*\d[\d,]*\s*SLL.*/i,"").trim();
-        const key = name.toLowerCase();
-        if(name && !seen.has(key)){ seen.add(key); found.push({name,price}); }
-      }
-    });
     return found.length ? found : FALLBACK_MENU;
   }
 
-  function populateDropdown(){
-    const sel = document.getElementById("togoDishSelect");
-    if(!sel) return;
+  function populateChecklist(){
+    const box = document.getElementById("togoDishChecklist");
+    if(!box) return;
     const items = scrapeMenu();
-    sel.innerHTML = "";
-    items.forEach(it=>{
-      const opt = document.createElement("option");
-      opt.value = JSON.stringify(it);
-      opt.textContent = it.price ? `${it.name} — ${it.price} SLL` : it.name;
-      sel.appendChild(opt);
+    box.innerHTML = "";
+    items.forEach((it, idx)=>{
+      const row = document.createElement("label");
+      row.className = "togo-dish-row";
+      row.innerHTML = `
+        <span class="togo-dish-left">
+          <input type="checkbox" data-idx="${idx}">
+          <span class="togo-dish-name">${it.name}</span>
+        </span>
+        <span class="togo-dish-price">${it.price ? it.price + " SLL" : "Menu"}</span>
+      `;
+      const cb = row.querySelector("input");
+      cb.dataset.name = it.name;
+      cb.dataset.price = String(it.price || 0);
+      box.appendChild(row);
     });
   }
 
@@ -231,7 +245,7 @@
       lines.push(`${entry.qty}x ${entry.name}${entry.price ? ` (${entry.price * entry.qty} SLL)` : ""}`);
       const chip = document.createElement("span");
       chip.className = "togo-chip";
-      chip.innerHTML = `${entry.qty}x ${entry.name}${entry.price ? ` · ${entry.price*entry.qty} SLL` : ""} <button type="button" title="Remove">×</button>`;
+      chip.innerHTML = `${entry.qty}x ${entry.name}${entry.price ? ` - ${entry.price*entry.qty} SLL` : ""} <button type="button" title="Remove">x</button>`;
       chip.querySelector("button").onclick = ()=>{ cart.delete(key); renderCart(); };
       chips.appendChild(chip);
     });
@@ -240,8 +254,8 @@
   }
 
   function addDish(name, price){
-    const clean = (name||"").trim();
-    if(!clean) return;
+    if(isJunkName(name)) return;
+    const clean = name.trim();
     const key = clean.toLowerCase();
     const prev = cart.get(key);
     cart.set(key, { name:clean, price: price || (prev ? prev.price : 0), qty: (prev ? prev.qty : 0) + 1 });
@@ -256,7 +270,7 @@
     btn.type = "button";
     btn.textContent = "Place Your Order";
     btn.onclick = ()=>{
-      populateDropdown();
+      populateChecklist();
       document.getElementById("togoOrderDrawer").classList.add("open");
     };
     if(aiBtn && aiBtn.parentElement){
@@ -273,9 +287,10 @@
     const drawer = document.getElementById("togoOrderDrawer");
     document.getElementById("togoCloseDrawer").onclick = ()=> drawer.classList.remove("open");
     document.getElementById("togoAddSelectedBtn").onclick = ()=>{
-      const sel = document.getElementById("togoDishSelect");
-      Array.from(sel.selectedOptions).forEach(opt=>{
-        try{ const d = JSON.parse(opt.value); addDish(d.name, d.price); }catch{}
+      const checked = document.querySelectorAll("#togoDishChecklist input[type='checkbox']:checked");
+      checked.forEach(cb=>{
+        addDish(cb.dataset.name, parseInt(cb.dataset.price || "0", 10));
+        cb.checked = false;
       });
     };
     document.getElementById("togoSendCashier").onclick = ()=>{
@@ -288,7 +303,7 @@
       if(!name || !table || !items){ st.style.color="#b91c1c"; st.textContent="Enter your name, table number, and at least one dish."; return; }
       const ticket = { id:"ORD-"+Date.now().toString().slice(-5), time:new Date().toLocaleTimeString(), name, table, items, total, notes };
       const q = loadOrders(); q.unshift(ticket); saveOrders(q);
-      st.style.color="#065f46"; st.textContent = `Queued ${ticket.id} (${table}, ${name}) · ${total}`;
+      st.style.color="#065f46"; st.textContent = `Queued ${ticket.id} (${table}, ${name}) - ${total}`;
       const msg = encodeURIComponent(`TOGO BY LOR ORDER (${ticket.id})\nName: ${name}\nTable: ${table}\nItems: ${items}\nTotal: ${total}\nNotes: ${notes||"None"}`);
       if(CASHIER_WHATSAPP) window.open(`https://wa.me/${CASHIER_WHATSAPP}?text=${msg}`, "_blank", "noopener");
     };
@@ -303,11 +318,9 @@
   document.addEventListener("click", function(e){
     const card = e.target.closest("article, .card, .menu-card, [data-item]");
     if(card && !card.closest("#togoOrderDrawer")){
-      const titleEl = card.querySelector("h2,h3,h4,.title,strong");
+      const titleEl = card.querySelector("h2,h3,h4,.title");
       const title = (titleEl?.textContent || card.dataset.item || "").trim();
-      if(title && title.length < 80){
-        addDish(title, parsePrice(card.textContent || ""));
-      }
+      if(!isJunkName(title)) addDish(title, parsePrice(card.textContent || ""));
     }
   }, true);
 
@@ -315,7 +328,7 @@
     const oldForm = document.getElementById("togoCashierForm");
     if(oldForm) oldForm.remove();
     ensureHeaderGroup();
-    populateDropdown();
+    populateChecklist();
     bindDrawer();
   });
 })();
